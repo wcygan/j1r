@@ -1,0 +1,71 @@
+[package]
+name = "j1r"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "A native job board index and title search"
+license = "MIT"
+publish = false
+
+[features]
+default = ["desktop"]
+desktop = ["models", "dep:objc2", "dep:objc2-foundation", "dep:objc2-service-management", "dep:rfd", "rusqlite/hooks", "dep:eframe", "dep:wgpu", "dep:image", "dep:lucide-icons"]
+
+models = ["dep:aho-corasick", "dep:model-signin", "dep:rig-core", "dep:tokio", "dep:pdf-extract", "dep:rquickjs", "dep:schemars"]
+
+[dependencies]
+aho-corasick = { version = "1.1", optional = true }
+schemars = { version = "1", optional = true }
+rquickjs = { version = "=0.15.0", optional = true }
+model-signin = { version = "=0.1.1", features = ["rig"], optional = true }
+rig-core = { version = "=0.45.0", default-features = false, features = ["reqwest", "rustls"], optional = true }
+tokio = { version = "1", features = ["rt", "time", "sync", "net"], optional = true }
+rfd = { version = "0.18", optional = true }
+pdf-extract = { version = "0.12", optional = true }
+anyhow = "1"
+blake3 = "1"
+chrono = "0.4"
+clap = { version = "4.5", features = ["derive"] }
+directories = "6"
+eframe = { version = "0.33.3", optional = true, default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland", "accesskit"] }
+wgpu = { version = "27", optional = true, default-features = false, features = ["metal", "vulkan", "dx12", "wgsl"] }
+flate2 = "1"
+html-escape = "0.2"
+httpdate = "1"
+image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+lucide-icons = { version = "1.90", optional = true }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots", "gzip", "brotli", "cookies", "json"] }
+rusqlite = { version = "0.37", features = ["bundled", "functions"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6.5", optional = true }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSString"], optional = true }
+objc2-service-management = { version = "0.3.2", default-features = false, features = ["std", "objc2", "objc2-foundation", "SMAppService"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package.libsqlite3-sys]
+opt-level = 2
+
+[profile.release]
+strip = "debuginfo"
+
+[[example]]
+name = "evaluate"
+required-features = ["models"]
+
+[[example]]
+name = "ranking"
+required-features = ["models"]
+
+[[example]]
+name = "replay_ranking"
+required-features = ["models"]

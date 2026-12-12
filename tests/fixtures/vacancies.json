@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "rubric": "Each row scores v01 through v25 in order. 3 is a direct match, 2 a credible alternative, 1 a stretch, 0 little reason to pursue. Explicit work style conflicts have zero usable gain.",
+  "people": {
+    "experiment": {
+      "roles": "Data Scientist",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "6 years measuring the impact of product changes.",
+      "skills": "Python, SQL, causal inference, A/B testing, statistics, pandas, R",
+      "experience": "Designed randomized experiments and estimated heterogeneous treatment effects for a marketplace.\nBuilt demand forecasts and advised product teams on retention."
+    },
+    "insights": {
+      "roles": "Data Analyst, Business Intelligence Analyst",
+      "level": 3,
+      "style": "Any",
+      "summary": "3 years turning business questions into metrics.",
+      "skills": "SQL, Tableau, Excel, Snowflake, Python, dashboards",
+      "experience": "Audited funnel definitions with sales and finance. Queried subscriptions in the warehouse, debugged attribution and built dashboards for operating reviews.\nMeasured the impact of marketing experiments."
+    },
+    "modeling": {
+      "roles": "Analytics Engineer, Data Engineer",
+      "level": 4,
+      "style": "Remote",
+      "summary": "6 years building trusted reporting data.",
+      "skills": "dbt, SQL, Snowflake, Airflow, Looker, dimensional modeling",
+      "experience": "Maintained analytics models and data tests in dbt. Built a shared semantic layer for finance and revenue dashboards. Scheduled daily ELT jobs."
+    },
+    "stream": {
+      "roles": "Data Engineer, Distributed Systems Software Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "7 years working on both streaming and batch ingestion.",
+      "skills": "Kafka, Flink, Spark, Scala, SQL, Airflow, AWS, Java",
+      "experience": "Designed a pipeline to deduplicate financial events with exactly-once processing. Owned ingestion jobs and warehouse backfills. Migrated schema registry clients on 80 services."
+    },
+    "learn": {
+      "roles": "Machine Learning Engineer",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "6 years deploying models for personalization.",
+      "skills": "Python, PyTorch, Kubernetes, MLflow, feature store, recommendation systems, SQL",
+      "experience": "Served ranking models and managed drift alerts and feature pipelines. Reduced online inference latency and ran offline relevance evaluations for search."
+    },
+    "reliability": {
+      "roles": "Site Reliability Engineer",
+      "level": 4,
+      "style": "Remote",
+      "summary": "8 years keeping high traffic services available.",
+      "skills": "Go, Prometheus, Grafana, Linux, Kubernetes, Terraform, Python",
+      "experience": "Led incident response, defined service level objectives and cut pager noise. Built observability automation and capacity plans for production clusters.\nOwned the on-call rotation."
+    },
+    "platform": {
+      "roles": "Platform Engineer, Infrastructure Software Engineer",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "7 years building self-service infrastructure.",
+      "skills": "Kubernetes, Terraform, AWS, Helm, Go, Argo CD, IAM",
+      "experience": "Developed a platform where product teams could provision cloud resources and deploy containers. Wrote cluster controllers and policy checks for multi-tenant environments."
+    },
+    "kernel": {
+      "roles": "Infrastructure Software Engineer, Systems Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "9 years developing Linux systems software.",
+      "skills": "C++, Rust, Linux, eBPF, networking, concurrency, profiling",
+      "experience": "Implemented packet scheduling in a Linux kernel module. Measured tail latency with eBPF and improved memory allocation in a multithreaded network server."
+    },
+    "build": {
+      "roles": "Developer Tools Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "7 years on build infrastructure and developer experience.",
+      "skills": "Bazel, Rust, Python, CI/CD, GitHub Actions, TypeScript",
+      "experience": "Accelerated code review with a remote build cache and incremental compilation. Created a command-line tool for local testing and maintained release automation."
+    },
+    "defense": {
+      "roles": "Security Engineer",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "7 years protecting cloud applications.",
+      "skills": "IAM, threat modeling, AWS, OAuth, Python, SSO, incident response",
+      "experience": "Reviewed changes to authentication services. Built least privilege automation and investigated suspicious access events with the response team."
+    },
+    "ledger": {
+      "roles": "Backend Software Engineer, Distributed Systems Software Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "7 years developing financial services and high volume APIs.",
+      "skills": "Java, Go, PostgreSQL, Kafka, gRPC, distributed systems, OpenTelemetry",
+      "experience": "Owned the backend for a payments ledger. Designed idempotent settlement, repaired reconciliation failures and improved p99 latency with trace data."
+    },
+    "retrieval": {
+      "roles": "Backend Software Engineer, Search Engineer",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "6 years building search infrastructure and indexing services.",
+      "skills": "Java, Elasticsearch, Lucene, Python, APIs, Kafka, distributed systems",
+      "experience": "Built a distributed inverted index, relevance test sets and low-latency query APIs for product search. Worked with ML engineers on retrieval and ranking."
+    },
+    "product": {
+      "roles": "Full Stack Software Engineer",
+      "level": 4,
+      "style": "Remote",
+      "summary": "6 years building customer-facing applications.",
+      "skills": "TypeScript, React, Node.js, GraphQL, PostgreSQL, CSS",
+      "experience": "Implemented subscriptions from React screens through Node.js APIs, including checkout webhooks. Paired with product managers to ship onboarding experiments."
+    },
+    "interface": {
+      "roles": "Frontend Software Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "7 years making the web usable for everyone.",
+      "skills": "React, TypeScript, CSS, accessibility, Storybook, WCAG, browser performance",
+      "experience": "Maintained a web design system, reduced load times and shipped keyboard navigation. Taught other teams to test UI components with screen readers."
+    },
+    "phone": {
+      "roles": "Mobile Software Engineer, iOS Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "6 years shipping iPhone applications.",
+      "skills": "Swift, SwiftUI, UIKit, XCTest, Core Data, mobile",
+      "experience": "Implemented offline sync and background uploads on iOS. Maintained a modular mobile app and shipped monthly App Store releases."
+    },
+    "coach": {
+      "roles": "Engineering Manager",
+      "level": 0,
+      "style": "HybridOrRemote",
+      "summary": "10 years in software engineering, including four leading teams.",
+      "skills": "people management, hiring, coaching, Java, microservices, reliability",
+      "experience": "Managed two backend teams and hired their leads. Ran performance reviews, supported incident response and guided the migration of a payment service."
+    },
+    "analyticslead": {
+      "roles": "Analytics Manager, Data Science Manager",
+      "level": 0,
+      "style": "Any",
+      "summary": "9 years in product analytics and three in management.",
+      "skills": "SQL, experiments, Tableau, forecasting, mentoring, hiring, Python",
+      "experience": "Managed analysts and data scientists. Defined metrics with product leadership, hired six people and coached managers on causal analysis and forecasting."
+    },
+    "roadmap": {
+      "roles": "Product Manager",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "7 years managing SaaS products for engineering teams.",
+      "skills": "customer research, roadmap, pricing, SQL, product strategy, experimentation",
+      "experience": "Launched developer APIs after 40 customer interviews. Owned prioritization, success metrics, discovery and go-to-market with sales. Partnered with engineering managers."
+    },
+    "quality": {
+      "roles": "Software Engineer in Test, QA Automation Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "6 years automating product quality checks.",
+      "skills": "Playwright, Selenium, TypeScript, Python, API testing, CI/CD",
+      "experience": "Created end-to-end browser suites, mobile regression tests and service contract checks. Diagnosed flaky builds and integrated tests with continuous delivery."
+    },
+    "device": {
+      "roles": "Embedded Software Engineer, Firmware Engineer",
+      "level": 4,
+      "style": "Onsite",
+      "summary": "8 years developing software for devices.",
+      "skills": "C, C++, RTOS, SPI, ARM, firmware, debugging",
+      "experience": "Implemented device drivers for ARM microcontrollers, debugged timing with an oscilloscope and ported real-time firmware to new boards."
+    },
+    "starter": {
+      "roles": "Software Engineer, Backend Software Engineer",
+      "level": 2,
+      "style": "Any",
+      "summary": "1 year of software development including an internship.",
+      "skills": "Java, SQL, Spring Boot, REST, Git, JUnit",
+      "experience": "Added endpoints to a Java service with guidance from a mentor. Wrote regression tests and fixed a SQL query in a summer internship."
+    },
+    "storage": {
+      "roles": "Distributed Systems Software Engineer, Infrastructure Software Engineer",
+      "level": 5,
+      "style": "Any",
+      "summary": "12 years building replicated databases.",
+      "skills": "Rust, C++, consensus, Raft, distributed systems, Go, Linux",
+      "experience": "Led a storage engine redesign across four teams. Implemented consensus and recovery protocols, proved failover safety and mentored senior engineers."
+    },
+    "cloud": {
+      "roles": "Infrastructure Software Engineer, Backend Software Engineer",
+      "level": 4,
+      "style": "Remote",
+      "summary": "7 years delivering cloud control services.",
+      "skills": "Go, AWS, Kubernetes, PostgreSQL, Terraform, REST, observability",
+      "experience": "Wrote control plane APIs and reconciled customer resource state across regions. Added tracing and retries, improved service reliability and automated infrastructure rollouts."
+    },
+    "field": {
+      "roles": "Solutions Engineer, Forward Deployed Engineer",
+      "level": 4,
+      "style": "Any",
+      "summary": "6 years deploying customer integrations.",
+      "skills": "Python, SQL, REST, AWS, demos, technical discovery, integrations",
+      "experience": "Ran technical discovery with enterprise customers and implemented proof-of-concept connectors. Helped sales demonstrate cloud APIs and led customer rollouts."
+    },
+    "assistant": {
+      "roles": "AI Engineer, Machine Learning Engineer",
+      "level": 4,
+      "style": "HybridOrRemote",
+      "summary": "6 years building information retrieval and language applications.",
+      "skills": "Python, RAG, embeddings, PyTorch, LLMs, vector search, evaluation",
+      "experience": "Built retrieval augmented generation for a support assistant. Curated question sets, evaluated grounding and deployed an inference service with privacy filters."
+    }
+  },
+  "jobs": {
+    "v01": {
+      "title": "Senior SRE",
+      "arrangement": "remote",
+      "description": "Manage an on-call rotation for high volume APIs. Set service level objectives, lead incident response and improve observability. Automate operational work with Python or Go.\nRequired\nExperience operating Kubernetes and Prometheus on Linux.\nNice to have\nTerraform."
+    },
+    "v02": {
+      "title": "Senior Full-Stack Developer",
+      "arrangement": "remote",
+      "description": "Build onboarding and checkout for subscription plans. Ship features across the React client, GraphQL gateway and Node.js backend.\nRequired\nTypeScript, PostgreSQL, API design and experience delivering web applications end to end.\nPreferred qualifications\nExperience with payments."
+    },
+    "v03": {
+      "title": "Data Analyst",
+      "arrangement": "hybrid",
+      "description": "Our product team needs someone to answer weekly questions about conversions and revenue. Create Tableau dashboards, check data quality, and explain what changed.\nWhat you bring\nProficiency in SQL and Excel, business communication and two years in analytics."
+    },
+    "v04": {
+      "title": "Senior Software Development Engineer in Test",
+      "arrangement": "hybrid",
+      "description": "Prevent escaped defects by designing end-to-end automation for our website and backend APIs. Improve browser test reliability and integrate quality checks into CI/CD.\nRequirements\nProficiency with Playwright or Selenium and TypeScript or Python. Experience with API testing."
+    },
+    "v05": {
+      "title": "Senior Data Scientist, Growth",
+      "arrangement": "hybrid",
+      "description": "Decide whether a new recommendation feature causes customers to return. Design experiments, set guardrails, and explain effects to leadership.\nRequirements\nExperience with causal inference, Python or R, and SQL. Strong knowledge of statistics.\nPreferred qualifications\nFamiliarity with our machine learning platform."
+    },
+    "v06": {
+      "title": "Senior Software Engineer, iOS",
+      "arrangement": "onsite",
+      "description": "Ship an iPhone client with offline sync. Implement SwiftUI screens, improve cold start and automate device tests. Collaborate with backend teams on authentication and payments.\nWhat you bring\nProduction Swift and UIKit, XCTest and App Store releases."
+    },
+    "v07": {
+      "title": "Senior Product Manager, Developer Platform",
+      "arrangement": "remote",
+      "description": "Own the roadmap and pricing for a suite of cloud APIs. Lead technical discovery with customers, set success metrics and partner with sales on launches. Your engineering partners maintain Terraform, AWS and Kubernetes.\nRequired\nExperience shipping SaaS products and leading customer research."
+    },
+    "v08": {
+      "title": "Senior Platform Engineer",
+      "arrangement": "hybrid",
+      "description": "Help product engineers deploy without a ticket. Own the self-service platform, cluster provisioning, deployment policies and reusable Terraform modules.\nRequirements\nExperience with Kubernetes, Helm, Go and AWS.\nPreferred qualifications\nExposure to CI/CD and monitoring."
+    },
+    "v09": {
+      "title": "Senior Software Engineer",
+      "arrangement": "remote",
+      "description": "Work on settlement and billing. Build backend APIs to move money safely and design reconciliation for a distributed ledger. Improve trace coverage and prevent duplicate transfers.\nMinimum qualifications\n5+ years of software development. Experience building distributed systems using Java or Go, PostgreSQL and Kafka.\nNice to have\nPayments experience."
+    },
+    "v10": {
+      "title": "Senior Software Engineer, Discovery",
+      "arrangement": "remote",
+      "description": "Build the backend that makes catalog items discoverable. Operate Lucene indexes, design distributed retrieval APIs and measure ranking quality. Collaborate with scientists training recommendation models.\nRequirements\nJava, Elasticsearch and hands-on experience building low latency search services."
+    },
+    "v11": {
+      "title": "Senior Front End Engineer",
+      "arrangement": "hybrid",
+      "description": "Work with backend engineers on checkout for our payments business. You own the web component library, keyboard support, screen reader testing, and browser performance.\nRequired\nReact, TypeScript, CSS and experience with WCAG accessibility reviews.\nPreferred qualifications\nGraphQL, familiarity with API design."
+    },
+    "v12": {
+      "title": "Senior AI Engineer, Knowledge",
+      "arrangement": "hybrid",
+      "description": "Build a support assistant using retrieval augmented generation. Own vector search, prompts, evaluation of grounded responses and deployment of the inference API.\nRequirements\nExperience with Python, embeddings, LLMs and RAG. Hands-on evaluation of model quality.\nPreferred qualifications\nPyTorch and training machine learning models."
+    },
+    "v13": {
+      "title": "Junior Software Engineer",
+      "arrangement": "remote",
+      "description": "Work with a mentor on backend endpoints for an internal reporting tool. Add REST handlers in Java, write JUnit tests, and investigate SQL queries.\nRequirements\nCoursework, an internship or up to two years of experience. Spring Boot is a plus.\nBenefits\nLearning stipend and a sign-on payment."
+    },
+    "v14": {
+      "title": "Senior Data Engineer, Event Processing",
+      "arrangement": "hybrid",
+      "description": "Own real time processing of purchase events. Build distributed pipelines with Apache Flink and Kafka, evolve schemas and backfill historical tables. Partner with analysts on downstream dashboards.\nRequirements\nHands-on experience with streaming data, Spark, Scala or Java and SQL."
+    },
+    "v15": {
+      "title": "Senior Solutions Engineer",
+      "arrangement": "hybrid",
+      "description": "Partner with enterprise sales to run technical discovery, build proofs of concept, and deliver demos of our APIs. Implement customer integrations and guide migrations.\nRequirements\nPython and REST, strong presentation skills and willingness to travel. SQL and AWS are a plus."
+    },
+    "v16": {
+      "title": "Senior Analytics Engineer",
+      "arrangement": "remote",
+      "description": "Own the semantic layer connecting financial metrics to Looker reports. Build tested dbt transformations and dimensional models in Snowflake. Maintain scheduled warehouse refreshes.\nRequired\nAdvanced SQL and experience with ELT in production.\nBonus points for product analytics."
+    },
+    "v17": {
+      "title": "Senior Software Engineer",
+      "arrangement": "onsite",
+      "description": "Join the networking team. Profile Linux packet processing, tune our kernel for predictable latency, and debug concurrent code. We work with the cloud platform group.\nMinimum qualifications\nProduction C++ or Rust, Linux networking and low-level debugging. Experience with eBPF is a plus."
+    },
+    "v18": {
+      "title": "Senior Security Engineer, Identity",
+      "arrangement": "hybrid",
+      "description": "Protect access to the company's internal applications. Threat modeling, authentication design reviews and response to identity incidents are central to the job.\nRequired\nProduction IAM, OAuth and AWS experience. Ability to automate controls in Python.\nWe will never request payment during the interview."
+    },
+    "v19": {
+      "title": "Senior Software Engineer",
+      "arrangement": "remote",
+      "description": "Own the control plane for a managed cloud product. Design backend services and REST APIs to provision resources. Build retry-safe reconciliation and distributed tracing across regions.\nRequirements\n5 years of software engineering and experience with Go, AWS and Kubernetes.\nNice to have\nPostgreSQL, Terraform and observability tools."
+    },
+    "v20": {
+      "title": "Manager, Product Analytics",
+      "arrangement": "onsite",
+      "description": "Manage a team of data scientists and business analysts. Mentor new leads, hire analysts, prioritize experiments and communicate forecast risks to executives.\nRequirements\nPeople management, strong SQL skills, statistics and experience defining adoption metrics. Tableau is a plus."
+    },
+    "v21": {
+      "title": "Engineering Manager, Core Services",
+      "arrangement": "hybrid",
+      "description": "Lead ten software engineers working on distributed payment services. Own hiring plans, coaching, performance reviews and team health. Partner with product and senior engineers on architecture.\nRequired\nAt least two years of direct people management and a background in backend engineering.\nOur stack includes Java, Go, PostgreSQL and Kafka."
+    },
+    "v22": {
+      "title": "Staff Software Engineer, Distributed Systems",
+      "arrangement": "hybrid",
+      "description": "Set the technical direction for multiple teams building a distributed database. Design consensus, replication and failure recovery for our storage engine.\nMinimum qualifications\n10+ years of software engineering. Proven experience with consensus protocols, concurrency and C++ or Rust.\nPreferred qualifications\nRaft and Linux."
+    },
+    "v23": {
+      "title": "Senior Embedded Software Engineer",
+      "arrangement": "onsite",
+      "description": "Write firmware and device drivers in the hardware lab. Bring up ARM boards and troubleshoot serial timing using a logic analyzer.\nRequirements\nHands-on C or C++, SPI, a real-time operating system such as FreeRTOS and experience debugging microcontrollers."
+    },
+    "v24": {
+      "title": "Senior Machine Learning Engineer",
+      "arrangement": "remote",
+      "description": "Build the online recommendation service for our feed. Maintain model training and serving pipelines. Track feature freshness, A/B experiments, inference quality and p99 latency.\nMinimum qualifications\nHands-on experience operating PyTorch models, Python and Kubernetes in production."
+    },
+    "v25": {
+      "title": "Senior Software Engineer, Developer Experience",
+      "arrangement": "remote",
+      "description": "Improve the edit, build and test cycle for thousands of developers. Own Bazel, remote caching, and tools to automate releases. Create a fast CLI and CI/CD integrations.\nRequirements\nExperience building developer tools in Python or Rust."
+    }
+  },
+  "judgments": {
+    "experiment": {
+      "grades": "0020301000010101000200010",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "insights": {
+      "grades": "0030101000000102000100000",
+      "blocked": []
+    },
+    "modeling": {
+      "grades": "0020100010000203000100010",
+      "blocked": ["v03", "v04", "v05", "v06", "v08", "v11", "v12", "v14", "v15", "v17", "v18", "v20", "v21", "v22", "v23"]
+    },
+    "stream": {
+      "grades": "1000000121000301001002010",
+      "blocked": []
+    },
+    "learn": {
+      "grades": "1000100102020100001000030",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "reliability": {
+      "grades": "3000000210000000112001001",
+      "blocked": ["v03", "v04", "v05", "v06", "v08", "v11", "v12", "v14", "v15", "v17", "v18", "v20", "v21", "v22", "v23"]
+    },
+    "platform": {
+      "grades": "2000000310000100112001001",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "kernel": {
+      "grades": "1000000100000000301002101",
+      "blocked": []
+    },
+    "build": {
+      "grades": "1001000200000000101000003",
+      "blocked": []
+    },
+    "defense": {
+      "grades": "1000000210000000031000000",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "ledger": {
+      "grades": "1100000132000200002011000",
+      "blocked": []
+    },
+    "retrieval": {
+      "grades": "0000000123010100002001010",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "product": {
+      "grades": "0301010021200000001000000",
+      "blocked": ["v03", "v04", "v05", "v06", "v08", "v11", "v12", "v14", "v15", "v17", "v18", "v20", "v21", "v22", "v23"]
+    },
+    "interface": {
+      "grades": "0201010000300000000000001",
+      "blocked": []
+    },
+    "phone": {
+      "grades": "0101030000100000000000100",
+      "blocked": []
+    },
+    "coach": {
+      "grades": "1000001010000000001130000",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "analyticslead": {
+      "grades": "0010201000000001000310000",
+      "blocked": []
+    },
+    "roadmap": {
+      "grades": "0010103000000020000110000",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    },
+    "quality": {
+      "grades": "0103010000100000000000001",
+      "blocked": []
+    },
+    "device": {
+      "grades": "0000010000000000200001300",
+      "blocked": ["v01", "v02", "v03", "v04", "v05", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v18", "v19", "v21", "v22", "v24", "v25"]
+    },
+    "starter": {
+      "grades": "0011000010003000001000000",
+      "blocked": []
+    },
+    "storage": {
+      "grades": "1000000111000200201003000",
+      "blocked": []
+    },
+    "cloud": {
+      "grades": "2000000221000110013001001",
+      "blocked": ["v03", "v04", "v05", "v06", "v08", "v11", "v12", "v14", "v15", "v17", "v18", "v20", "v21", "v22", "v23"]
+    },
+    "field": {
+      "grades": "0100002100000030011000000",
+      "blocked": []
+    },
+    "assistant": {
+      "grades": "0000100002030100001000020",
+      "blocked": ["v06", "v17", "v20", "v23"]
+    }
+  }
+}

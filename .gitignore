@@ -1,0 +1,36 @@
+/target/
+/dist/
+.DS_Store
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+
+# Local state and credentials
+.env
+.env.*
+!.env.example
+/accounts/
+*.key
+*.p12
+*.p8
+__pycache__/
+*.py[cod]
+
+# Applicant documents, local reports and debugging output
+*.pdf
+*.docx
+*.m4a
+*.log
+*.pem
+*.pfx
+*.mobileprovision
+*.db-journal
+*.db.gz
+*.db.zst
+/private/
+/snapshots/
+/exports/
+**/job-index-ratings-*.json
+**/job-index-blind.html
+**/job-index-study.html

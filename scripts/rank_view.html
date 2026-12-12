@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Which jobs made the top five? · Job Index</title>
+<style>
+:root {
+  --paper:#fff; --ink:#162138; --muted:#53647a; --rule:#dce3ec; --blue:#1655ce;
+  --wash:#edf4ff; --soft:#f7f9fc; --amber:#904111; --shadow:0 1px 3px #14223f0c;
+  --cell:clamp(17px,min(1.66vw,2.43vh),26px);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--rule);border-radius:7px;padding:6px 11px;font-weight:550}
+button:hover,select:hover{color:var(--blue);border-color:#b5c8ed}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6389f1;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.2vw,34px);letter-spacing:-.035em;line-height:1.2}
+h2{font-size:19px;line-height:1.22;letter-spacing:-.025em}
+h3{font-size:14px}
+small,.muted{color:var(--muted);font-size:13px}
+main,header,footer{margin:0 auto;max-width:1500px;padding-inline:clamp(18px,3vw,54px)}
+header,.top,.controls,.line,.legend,.meta,.cluster,.metric,.rank-pair{display:flex;align-items:center;gap:12px}
+header,.line,.top,.meta{justify-content:space-between}
+header{height:64px;border-bottom:1px solid var(--rule)}
+header strong{font-size:16px;letter-spacing:-.025em}
+.brand{display:flex;align-items:center;gap:9px;font-weight:550;color:var(--muted)}
+.brand strong{color:var(--ink)}
+.brand b{font-weight:400;color:#a1acc0}
+.brand svg{width:23px;height:23px}
+.cluster{gap:9px}
+.controls{gap:6px;padding:3px;border-radius:9px;background:#edf1f7}
+.controls button{padding:5px 11px;border:none;color:var(--muted);font-size:13px;font-weight:600;background:transparent;white-space:nowrap}
+.controls button[aria-pressed=true]{background:#fff;color:#163974;box-shadow:0 1px 3px #2b3e692b}
+.controls button:hover{color:var(--blue)}
+select{font-size:13px;padding:7px 9px;max-width:100%}
+.top{padding:24px 0 8px;align-items:flex-start}
+.top p{margin-top:6px}
+.text{background:none;border:0;color:var(--blue);padding:6px 0;font-weight:600;font-size:13px}
+.text:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);padding:12px 0 20px;margin-bottom:20px}
+.stat{border-left:1px solid var(--rule);padding:0 24px}
+.stat:first-child{border:0;padding-left:0}
+.stat:last-child{padding-right:0}
+.stat h3{font-size:13px;color:var(--muted);font-weight:550}
+.metric{gap:9px;font-size:21px;font-weight:500;line-height:1.25;margin-top:5px;color:#63738b}
+.metric .arrow{color:#8e9cb1;font-weight:400;font-size:17px}
+.metric strong{color:var(--blue);font-size:24px}
+.metric small{font-size:13px;color:#66748a}
+.work{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(340px,1fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.line>div:first-child{min-width:0}
+.exhibit>.line{margin-bottom:7px}
+.exhibit>.muted{margin:7px 0 11px}
+.legend{color:var(--muted);font-size:12px;gap:4px 14px;margin:13px 0 9px;flex-wrap:wrap}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend b{display:inline-grid;place-items:center;height:15px;width:15px;font-size:11px;border-radius:3px}
+.scroller{overflow-x:auto;padding:2px 2px 3px 0}
+#grid{min-width:627px;display:grid;gap:2px;padding-right:2px;outline:none}
+.row{display:grid;grid-template-columns:clamp(144px,13.6vw,186px) repeat(25,minmax(16px,1fr));gap:2px}
+.row>*{display:flex;align-items:center;justify-content:center;height:var(--cell);line-height:1;min-width:0}
+.row .head{font-size:11px;color:#667891;font-weight:550}
+.row .head.on{color:var(--blue);font-weight:750}
+.row .rowname{justify-content:flex-start;gap:7px;font-size:12px;font-weight:530;letter-spacing:-.01em;border-radius:3px;white-space:nowrap}
+.rowname b{font-size:10px;font-weight:500;color:#6f7e94;width:19px;text-align:center}
+.row .rowname.on{background:var(--wash);color:var(--blue);font-weight:700}
+.row .cell{position:relative;padding:0;border:1px solid transparent;border-radius:3px;font-size:11px;font-weight:650}
+.cell:hover,.cell.selected,.cell:focus-visible{z-index:2;outline:2px solid #0d2148;outline-offset:1px}
+.g3{background:#1858ce;color:white}
+.g2{background:#b9d7ff;color:#123e88}
+.g1{background:#dfe7f2;color:#344763}
+.g0{background:#f2f5f9;color:#465b75}
+.gx{background:#ffead6;color:#944201}
+.row .cell.first{box-shadow:inset 0 0 0 1px currentColor;font-weight:760}
+.row .cell.first:not(.g3){background:#fff7d3;color:#783b00;box-shadow:inset 0 0 0 1px #af6122}
+.cell.g3:hover{color:white}
+.cell .corner{font-size:9px;line-height:1;position:absolute;top:-1px;right:1px}
+.hint{font-size:12px;color:var(--muted)}
+aside{border:1px solid var(--rule);border-radius:13px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.profile,.job,.factor{padding:15px 18px}
+.profile{background:var(--soft);border-bottom:1px solid var(--rule)}
+.profile h2{font-size:18px}
+.profile p,.job p{font-size:13px;margin-top:5px;color:#354967}
+.profile p + p{color:var(--muted)}
+.profile .line{gap:8px}
+.navs{display:flex;gap:5px}
+.navs button{font-size:19px;height:26px;line-height:1;width:28px;padding:0 0 3px;color:var(--muted)}
+summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:580}
+details{margin-top:7px}
+.job h2{font-size:17px;margin:6px 0}
+.pill{font-size:12px;font-weight:620;padding:3px 7px;border-radius:5px}
+.rank-pair{color:var(--muted);font-weight:550;font-size:13px;gap:7px}
+.rank-pair strong{color:var(--blue)}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:560}
+#description{white-space:pre-line;line-height:1.48;margin-top:10px;color:var(--ink);overflow-wrap:anywhere}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.picks button{border-radius:6px;text-align:center;min-width:0;padding:6px 3px;font-size:12px;font-weight:570;color:#435267}
+.picks button.on{background:var(--wash);color:var(--blue);border-color:var(--blue)}
+.picks small{display:block;font-size:11px;font-weight:500}
+.picks button.on small{color:var(--blue)}
+.factor{border-top:1px solid var(--rule)}
+.factor details{margin:0}
+.bar{display:grid;align-items:center;grid-template-columns:116px 1fr 52px;gap:8px;font-size:12px;margin:7px 0}
+.track{height:7px;background:#ecf1f7;border-radius:7px}
+.track i{height:100%;display:block;border-radius:6px;background:#4883eb}
+.track i.cost{background:#bd6928}
+.bar b{text-align:right;font-weight:600}
+#miss{font-size:13px;white-space:nowrap}
+#miss[hidden]{display:none}
+footer{margin-block:23px 38px;padding-top:16px;border-top:1px solid var(--rule)}
+footer p{max-width:85ch;font-size:13px;color:var(--muted);margin-top:7px}
+footer summary{color:var(--ink)}
+footer details{margin:0}
+#tip{display:none;position:fixed;z-index:4;pointer-events:none;max-width:min(336px,80vw);background:#10203b;color:white;font-size:12px;line-height:1.55;white-space:pre-line;padding:8px 12px;border-radius:7px;box-shadow:0 4px 20px #10203b24}
+#tip.show{display:block}
+@media (max-width:1120px){.work{grid-template-columns:minmax(0,1fr) minmax(312px,37%);gap:18px}main,header,footer{padding-inline:18px}.stat{padding-inline:18px}.profile,.job,.factor{padding:13px}.controls{gap:1px}}
+@media (max-width:980px){.work{display:flex;flex-direction:column;gap:20px}.exhibit,aside{width:100%}.row{grid-template-columns:157px repeat(25,minmax(16px,1fr))}.brand span,.brand b{display:none}.top{padding-top:18px}.stat{padding-inline:13px}.metric{gap:7px;font-size:18px}.stat h3{font-size:12px}.metric strong{font-size:22px}.exhibit{order:0}aside{order:1}.row .rowname{position:sticky;left:0;background:white;z-index:3}}
+@media (max-width:680px){header,.top{align-items:flex-start;gap:8px;flex-wrap:wrap}header{height:auto;padding-block:12px}.brand{width:100%}.brand b,.brand span{display:block}header .cluster{flex-wrap:wrap}main,header,footer{padding-inline:14px}h1{font-size:23px}.stats{grid-template-columns:1fr 1fr;gap:16px 7px}.stat:nth-child(odd){padding:0;border:none}.stat:nth-child(even){padding-right:0}.exhibit>.line{align-items:flex-start;flex-direction:column;gap:6px}.row .rowname{font-size:11px}.row{grid-template-columns:137px repeat(25,minmax(20px,1fr))}:root{--cell:21px}#grid{min-width:690px}.controls button{font-size:12px}.legend{column-gap:9px}.picks button{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1557cf" d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="none" stroke="white" stroke-width="1.7" d="M2 10h20m-13 4h6"/></svg>
+    <strong>Job Index</strong><b>/</b><span>Ranking study</span>
+  </div>
+  <div class="cluster">
+    <div class="controls" id="surface" role="group" aria-label="App view">
+      <button data-key="best">Best Matches</button><button data-key="daily">Daily</button><button data-key="review">Review queue</button>
+    </div>
+    <select id="mode" aria-label="Test conditions"><option value="matrix">Original postings</option><option value="blind">Titles hidden</option><option value="noise">Repeated boilerplate</option></select>
+  </div>
+</header>
+<main>
+  <section class="top">
+    <div><h1 id="headline"></h1><p class="muted" id="context"></p></div>
+    <button id="miss" class="text">Inspect a miss ↗</button>
+  </section>
+  <div id="stats" class="stats" aria-label="Previous to current results"></div>
+  <div class="work">
+    <section class="exhibit" aria-labelledby="exhibit">
+      <div class="line"><h2 id="exhibit">Who matched which job?</h2>
+        <div id="display" class="controls" role="group" aria-label="Matrix display">
+          <button data-key="now">Current</button><button data-key="old">Previous</button><button data-key="gold">Judgments</button>
+        </div>
+      </div>
+      <p class="muted" id="how"></p>
+      <div class="scroller"><div id="grid" role="grid" aria-label="Applicants by job. Move with the arrow keys." aria-describedby="how"></div></div>
+      <div class="legend" aria-label="Intended fit">
+        <span><b class="g3"></b>Direct</span><span><b class="g2"></b>Alternative</span><span><b class="g1"></b>Stretch</span>
+        <span><b class="g0"></b>Weak</span><span><b class="gx">×</b>Work style conflict</span>
+      </div>
+      <p class="hint">Jobs are arranged by intended match to form the diagonal. The app saw a shuffled order. Select a cell or use the arrow keys.</p>
+    </section>
+    <aside aria-label="Details for the selected pair">
+      <div class="profile">
+        <div class="line">
+          <h2 id="who"></h2>
+          <div class="navs"><button id="prev" aria-label="Previous profile">‹</button><button id="next" aria-label="Next profile">›</button></div>
+        </div>
+        <p id="bio"></p>
+        <details id="more"><summary>Experience and goals</summary><div id="resume"></div></details>
+        <details><summary id="matchLabel">Why this role</summary><p id="matchReason"></p></details>
+      </div>
+      <div class="job">
+        <div class="line"><h3 id="choices">Top five</h3><button id="direct" class="text">Go to intended job</button></div>
+        <div class="picks" id="picks"></div>
+        <div class="meta" style="margin-top:17px"><span class="eyebrow" id="job"></span><span id="grade" class="pill"></span></div>
+        <h2 id="title"></h2>
+        <div class="rank-pair" id="move" aria-live="polite"></div>
+        <p id="description"></p>
+        <details id="noise" hidden><summary>Added text</summary><p>We repeated this paragraph six times under Benefits.</p>
+        <p>Our company supports teams using Python, SQL, Go, Java, AWS, React, Kubernetes, Rust, Kafka and distributed systems. No payment is required to apply.</p></details>
+      </div>
+      <div class="factor">
+        <details id="breakdown" open><summary>How the local score adds up</summary>
+        <div id="bars"></div>
+        <p class="hint">Relative points for ordering this pool. An extra 3 points reflect the available job description. Preferences and explicit experience gaps can lower the score.</p>
+        </details>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer>
+  <details><summary>How to read the benchmark</summary>
+    <p>The 25 fictional applicants and 25 fictional technical postings were written for this exercise. Their author assigned grades before implementing the scorer. For each applicant, one posting was the intended first choice. The other 24 were graded as alternatives, stretches or weak fits. A work style conflict overrides the grade. The notes explaining each intended match were added after scoring and have no effect on the results. These judgments describe which jobs seem worth reading. They cannot predict interview or hiring outcomes.</p>
+    <p>A worthwhile job is either a direct match or a credible alternative without a conflict. Across 25 people, there are 54 such pairs. The conflict count covers the 125 available top-five positions. First choices count people whose intended job placed first.</p>
+    <p>NDCG@5 compares each first five with the best possible order. A direct match earns 7, an alternative 3, a stretch 1 and all other pairs 0. Credit decreases with position, so moving a strong job up matters. We average the score across applicants. A perfect score is 1.</p>
+    <p>All openings have the same date and distinct employers. There is no existing feedback or classifier review. The current app therefore returns the same order in each view here. In Daily, real dates, ratings, employer diversity and past reviews can change that order. All profiles, labels and postings shown here are synthetic. This file runs entirely offline.</p>
+  </details>
+</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+"use strict";
+const data = /*RANK_DATA*/null;
+const $ = id => document.getElementById(id);
+const pad = n => String(n+1).padStart(2,"0");
+const names = ["Weak", "Stretch", "Alternative", "Direct"];
+const styles = {Any:"Any work style",HybridOrRemote:"Hybrid or remote",Remote:"Remote only",Onsite:"On site only",onsite:"On site",hybrid:"Hybrid",remote:"Remote",unknown:"Work style unknown"};
+const levels = ["Any level","Intern","Entry","Mid","Senior","Staff","Principal"];
+const cols = data.labels.map(([grades])=>grades.indexOf(3));
+const state = {surface:"best",display:"now",mode:"matrix",row:10,col:10};
+const run = () => data.runs[state.mode];
+function grade(r,j){
+  const [scores,blocked]=data.labels[r];
+  return blocked[j] ? ["gx","Work style conflict"] : ["g"+scores[j],names[scores[j]]];
+}
+function tag(name,txt,cls){
+  const element=document.createElement(name);
+  if(txt!=null)element.textContent=txt;
+  if(cls)element.className=cls;
+  return element;
+}
+function setGroup(id,field){
+  for(const el of $(id).children){
+    el.onclick=()=>{state[field]=el.dataset.key;paint()};
+    el.setAttribute("aria-pressed",String(el.dataset.key===state[field]));
+  }
+}
+function jobTitle(j){return state.mode==="blind"?"Open position":data.jobs[j].title}
+function ranks(r){return run()[r].orders[state.surface]}
+function summary(){
+  const sums=[{},{}];
+  for(const m of run()) m.metrics[state.surface].forEach((v,i)=>{
+    for(const k in v)sums[i][k]=(sums[i][k]||0)+v[k];
+  });
+  const [a,b]=sums, delta=b.hit5-a.hit5;
+  $("headline").textContent=delta===0?"The same number of worthwhile jobs reached the top five":
+    Math.abs(delta)+(delta>0?" more":" fewer")+" worthwhile "+(Math.abs(delta)===1?"job":"jobs")+" reached the top five";
+  const modeNote={matrix:"Original titles and descriptions.",blind:"Every job is titled “Open position”.",noise:"Six identical blocks of benefits text were added to every posting."};
+  $("context").textContent="25 synthetic applicants × 25 jobs. "+modeNote[state.mode]+" Values show previous → current.";
+  const blocks=[["Worthwhile jobs found","hit5","of "+b.viable],["Intended job at #1","first","of 25"],["Conflicts in the top five","conflict5","of 125"],["Ranking quality","n5","NDCG@5"]];
+  $("stats").replaceChildren(...blocks.map(([label,k,tail])=>{
+    const el=tag("div",null,"stat"), m=tag("div",null,"metric");
+    const fmt=v=>k==="n5"?(v/25).toFixed(3):v;
+    m.append(tag("span",fmt(a[k])),tag("span","→","arrow"),tag("strong",fmt(b[k])),tag("small",tail));
+    el.append(tag("h3",label),m);
+    return el;
+  }));
+  const misses=cols.flatMap((j,r)=>ranks(r)[1][0]===j?[]:[r]);
+  $("miss").hidden=misses.length===0;
+  $("miss").textContent=misses.length===1?"Inspect the missed first choice ↗":"Cycle through "+misses.length+" misses ↗";
+  $("miss").onclick=()=>{
+    const row=misses[(misses.indexOf(state.row)+1)%misses.length];
+    state.display="now";state.row=row;state.col=cols.indexOf(ranks(row)[1][0]);paint();
+    if(window.innerWidth<980)document.querySelector("aside").scrollIntoView({block:"start"});
+  };
+}
+function describe(r,c){
+  const j=cols[c],[old,now]=ranks(r);
+  return data.people[r].label+" → "+pad(c)+" "+jobTitle(j)+"\n"+grade(r,j)[1]+" · Previous #"+(old.indexOf(j)+1)+" → Current #"+(now.indexOf(j)+1);
+}
+function fillGrid(){
+  $("how").textContent=state.display==="gold"?"Rows are applicants. Columns are jobs. Grades range from 0 to 3. A conflict earns zero.":
+    "Each column is a job. The diagonal shows intended matches. Numbers show the top five ranks.";
+  const top=tag("div",null,"row");top.setAttribute("role","row");
+  const first=tag("span","Applicant","head rowname");first.setAttribute("role","columnheader");top.append(first);
+  for(let c=0;c<25;c++){
+    const n=tag("span",pad(c),"head");n.id="col"+c;n.setAttribute("role","columnheader");
+    n.title=jobTitle(cols[c]);top.append(n);
+  }
+  $("grid").replaceChildren(top);
+  for(let r=0;r<25;r++){
+    const row=tag("div",null,"row");row.setAttribute("role","row");
+    const label=tag("span",null,"rowname");label.id="row"+r;label.setAttribute("role","rowheader");
+    label.append(tag("b",pad(r)),tag("span",data.people[r].label));row.append(label);
+    const order=ranks(r)[state.display==="old"?0:1];
+    cols.forEach((j,c)=>{
+      const pos=order.indexOf(j)+1, [cls]=grade(r,j);
+      const val=state.display==="gold"?(cls==="gx"?"×":data.labels[r][0][j]):pos<=5?pos:cls==="gx"?"×":"";
+      const b=tag("button",val,"cell "+cls+(pos===1 && state.display!=="gold"?" first":""));
+      if(cls==="gx"&&pos<=5&&state.display!=="gold")b.append(tag("span","×","corner"));
+      b.id=cellId(r,c);b.tabIndex=-1;b.setAttribute("role","gridcell");b.setAttribute("aria-label",describe(r,c));
+      b.onclick=()=>select(r,c);
+      b.onpointermove=e=>{
+        if(e.pointerType==="touch")return;
+        const t=$("tip");t.textContent=describe(r,c);t.classList.add("show");
+        t.style.left=Math.min(e.clientX+15,innerWidth-t.offsetWidth-14)+"px";
+        t.style.top=(e.clientY+t.offsetHeight+20>innerHeight?e.clientY-t.offsetHeight-14:e.clientY+14)+"px";
+      };
+      b.onpointerleave=hideTip;
+      row.append(b);
+    });
+    $("grid").append(row);
+  }
+}
+const cellId=(r,c)=>"cell"+r+"-"+c;
+function hideTip(){ $("tip").classList.remove("show") }
+function select(r,c,focus=false){
+  hideTip();
+  document.querySelectorAll("#grid .on,#grid .selected").forEach(e=>{
+    if(e.classList.contains("cell")){e.tabIndex=-1;e.setAttribute("aria-selected","false")}
+    e.classList.remove("on","selected");
+  });
+  state.row=r;state.col=c;
+  $("row"+r).classList.add("on");$("col"+c).classList.add("on");
+  const cell=$(cellId(r,c));
+  cell.tabIndex=0;cell.classList.add("selected");cell.setAttribute("aria-selected","true");
+  if(focus)cell.focus();
+  const p=data.people[r],j=cols[c],job=data.jobs[j],[old,now]=ranks(r),[cls,fit]=grade(r,j);
+  $("who").textContent=pad(r)+"  "+p.label;
+  $("bio").textContent=p.summary;
+  $("matchLabel").textContent="Why job "+pad(r)+" was the intended match";
+  $("matchReason").textContent=p.reason;
+  $("resume").replaceChildren(tag("p",p.experience),tag("p",p.skills),tag("p",p.roles+" · "+levels[p.level]+" · "+styles[p.style]));
+  const showOld=state.display==="old";
+  $("choices").textContent=showOld?"Previous top five":"Current top five";
+  $("picks").replaceChildren(...(showOld?old:now).slice(0,5).map((id,i)=>{
+    const col=cols.indexOf(id), button=tag("button",null,id===j?"on":"");
+    button.title=jobTitle(id);button.setAttribute("aria-label", "Rank "+(i+1)+", "+jobTitle(id));
+    button.setAttribute("aria-pressed", String(id===j));
+    button.append(tag("small","#"+(i+1)),tag("span","Job "+pad(col)));
+    button.onclick=()=>{select(r,col);$("picks").children[i].focus({preventScroll:true})};
+    return button;
+  }));
+  $("job").textContent="Job "+pad(c)+"  ·  "+styles[job.arrangement];
+  $("grade").className="pill "+cls;$("grade").textContent=fit;
+  $("title").textContent=jobTitle(j);
+  $("move").replaceChildren(tag("span","Previous #"+(old.indexOf(j)+1)),tag("span","→"),tag("strong","Current #"+(now.indexOf(j)+1)));
+  $("description").textContent=job.description;
+  $("noise").hidden=state.mode!=="noise";
+  const parts=run()[r].parts[j], factors=["Work sought","Experience","Title specialty","Level","Distinctive terms","Other factors"];
+  $("bars").replaceChildren(...parts.map((v,i)=>{
+    const row=tag("div",null,"bar"),line=tag("div",null,"track"),bar=tag("i",null,v<0?"cost":"");
+    bar.style.width=Math.min(100,Math.abs(v)*100/36)+"%";line.append(bar);
+    row.append(tag("span",factors[i]),line,tag("b",(v>0?"+":"")+v.toFixed(1)));
+    return row;
+  }));
+  $("breakdown").querySelector("summary").textContent="Current local score · "+parts.reduce((a,b)=>a+b,0).toFixed(1)+" points";
+}
+function paint(){
+  setGroup("surface","surface");setGroup("display","display");
+  summary();fillGrid();select(state.row,state.col);
+}
+$("grid").onkeydown=e=>{
+  const change={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  if(!(e.key in change))return;
+  e.preventDefault();const [dr,dc]=change[e.key],clamp=v=>Math.max(0,Math.min(24,v));
+  select(clamp(state.row+dr),clamp(state.col+dc),true);
+};
+$("mode").onchange=e=>{state.mode=e.target.value;paint()};
+$("direct").onclick=()=>select(state.row,state.row);
+$("next").onclick=()=>{const r=(state.row+1)%25;select(r,r)};
+$("prev").onclick=()=>{const r=(state.row+24)%25;select(r,r)};
+window.addEventListener("scroll",hideTip,true);
+paint();
+</script>
+</body>
+</html>

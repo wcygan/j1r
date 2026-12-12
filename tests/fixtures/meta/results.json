@@ -1,0 +1,119 @@
+{
+  "data": {
+    "job_search_with_featured_jobs_v2": {
+      "all_jobs": [
+        {
+          "id": "1085375117813817",
+          "title": "Research Scientist Intern, Robotics Foundation Models (PhD)",
+          "locations": ["Zurich, Switzerland"],
+          "teams": [
+            "AI Research",
+            "AR/VR",
+            "Artificial Intelligence",
+            "Facebook Reality Labs",
+            "Internship - PhD",
+            "Research"
+          ],
+          "sub_teams": [
+            "Artificial Intelligence",
+            "Computer Vision",
+            "Research"
+          ]
+        },
+        {
+          "id": "2486789151677735",
+          "title": "Software Engineer, Infrastructure",
+          "locations": [
+            "Sunnyvale, CA",
+            "Los Angeles, CA",
+            "Remote, US",
+            "Bellevue, WA",
+            "Redmond, WA",
+            "Menlo Park, CA",
+            "Seattle, WA",
+            "Burlingame, CA",
+            "San Diego, CA",
+            "Washington, DC",
+            "Boston, MA",
+            "New York, NY",
+            "San Francisco, CA"
+          ],
+          "teams": ["Software Engineering"],
+          "sub_teams": ["Engineering"]
+        },
+        {
+          "id": "1642811797633951",
+          "title": "Research Scientist Intern, Audio, Numerical Acoustics (PhD)",
+          "locations": [],
+          "teams": ["AI Research", "University Grad - PhD & Postdoc"],
+          "sub_teams": ["Research"]
+        },
+        {
+          "id": "1088438867476212",
+          "title": "Data Engineer, Product Analytics",
+          "locations": ["Singapore"],
+          "teams": ["Data & Analytics"],
+          "sub_teams": ["Data Engineering"]
+        },
+        {
+          "id": "944630651655421",
+          "title": "Visiting Researcher, Meta Superintelligence Labs ",
+          "locations": ["Menlo Park, CA"],
+          "teams": ["AI Research"],
+          "sub_teams": ["Artificial Intelligence"]
+        },
+        {
+          "id": "968590792368057",
+          "title": "Area Project Controls Lead, Mega Campus",
+          "locations": ["Rayville, LA", "Bowling Green, OH", "Miami, Florida"],
+          "teams": ["Data Center"],
+          "sub_teams": ["Data Center Design, Engineering, & Construction"]
+        }
+      ],
+      "featured_jobs": [
+        {
+          "id": "1690022942358388",
+          "title": "Critical Facility Engineer",
+          "locations": [
+            "Henrico, VA",
+            "Mesa, AZ",
+            "Kansas City, MO",
+            "Ashburn, VA",
+            "Temple, TX",
+            "Rayville, LA",
+            "Gallatin, TN",
+            "Menlo Park, CA",
+            "Montgomery, AL",
+            "Jeffersonville, IN",
+            "Papillion, NE",
+            "Beaver Dam, WI",
+            "Prineville, OR",
+            "Cheyenne, WY",
+            "Lebanon, IN",
+            "Goodyear, AZ",
+            "El Paso, TX",
+            "Bowling Green, OH",
+            "Cedar Rapids, IA",
+            "DeKalb, IL",
+            "New Albany, OH",
+            "Tulsa, OK",
+            "Huntsville, AL",
+            "Rosemount, MN",
+            "Eagle Mountain, UT"
+          ],
+          "teams": ["Data Center"],
+          "sub_teams": ["Data Center Operations"]
+        }
+      ],
+      "featured_jobs_title": "Featured Jobs",
+      "all_jobs_title": "All Jobs"
+    }
+  },
+  "extensions": {
+    "server_metadata": {
+      "request_start_time_ms": 1792586123998,
+      "time_at_flush_ms": 1792586125153
+    },
+    "is_final": true
+  }
+}

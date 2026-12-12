@@ -1,0 +1,79 @@
+{
+ "status": 200,
+ "error": {
+  "message": "",
+  "body": ""
+ },
+ "data": {
+  "positions": [
+   {
+    "id": 1970393557027262,
+    "displayJobId": "200060887",
+    "name": "Senior Critical Environment Technician",
+    "locations": [
+     "India, Telangana, Hyderabad"
+    ],
+    "standardizedLocations": [
+     "Hyderabad, TS, IN"
+    ],
+    "postedTs": 1792584402,
+    "solrScore": null,
+    "stars": 0,
+    "department": "Critical Environment Ops",
+    "creationTs": 1791471955,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200060887",
+    "positionUrl": "/careers/job/1970393557027262"
+   },
+   {
+    "id": 1970393557041874,
+    "displayJobId": "200062330",
+    "name": "Cloud Solution Architect - Dynamics 365 Finance and Operations (French Speaking)",
+    "locations": [
+     "France, Multiple Locations, Multiple Locations"
+    ],
+    "standardizedLocations": [
+     "FR"
+    ],
+    "postedTs": 1792583621,
+    "solrScore": null,
+    "stars": 0,
+    "department": "Cloud Solution Architecture",
+    "creationTs": 1792133092,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200062330",
+    "positionUrl": "/careers/job/1970393557041874"
+   },
+   {
+    "id": 1970393557040975,
+    "displayJobId": "200061960",
+    "name": "Software Engineer II - Top Secret",
+    "locations": [
+     "United States, Virginia, Reston",
+     "United States, Washington, Redmond"
+    ],
+    "standardizedLocations": [
+     "Reston, VA, US",
+     "Redmond, WA, US"
+    ],
+    "postedTs": 1792520713,
+    "solrScore": null,
+    "stars": 0,
+    "department": "Software Engineering",
+    "creationTs": 1792005482,
+    "isHot": 0,
+    "workLocationOption": "onsite",
+    "locationFlexibility": null,
+    "atsJobId": "200061960",
+    "positionUrl": "/careers/job/1970393557040975"
+   }
+  ],
+  "count": 2401,
+  "sortBy": "timestamp"
+ },
+ "metadata": null
+}
